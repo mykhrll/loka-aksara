@@ -7,7 +7,7 @@ Semua file pihak ketiga yang dipakai harus mempertahankan lisensi asal. `web/pub
 | [KayKit Medieval Hexagon](https://kaylousberg.itch.io/kaykit-medieval-hexagon) · [mirror GitHub](https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0) | **Terpasang otomatis**: sampel rumah GLTF, BIN, PNG, dan LICENSE diunduh dan dipakai di dunia | CC0 1.0 menurut README/lisensi mirror resmi | `web/public/assets/env/medieval/`; ulangi `npm run fetch:assets`. |
 | [KayKit Forest](https://kaylousberg.itch.io/kaykit-forest) | Menunggu unduh manual | CC0; paket free tier dari itch.io | Letakkan GLB/GLTF di `web/public/assets/env/forest/`. |
 | [Kenney Building Kit](https://kenney-assets.itch.io/building-kit) | Menunggu unduh manual | CC0 1.0 Universal | `web/public/assets/env/buildings/`. Loader mencoba `model.glb` atau `model.gltf`. |
-| [KayKit Adventurers](https://kaylousberg.itch.io/kaykit-adventurers) · [mirror GitHub](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0) | Menunggu unduh manual | CC0 1.0 menurut mirror resmi | `web/public/assets/characters/kaykit/`; paket menyertakan karakter rigged dan animasi. |
+| [KayKit Adventurers](https://kaylousberg.itch.io/kaykit-adventurers) · [mirror GitHub](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0) | **Terpasang otomatis**: Mage.glb dimuat sebagai karakter utama | CC0 1.0 menurut mirror resmi | `web/public/assets/characters/kaykit/Mage.glb`; loader memilih klip bila tersedia. |
 | [Quaternius Universal Base Characters](https://quaternius.com/packs/universalbasecharacters.html) | Menunggu unduh manual | CC0 | `web/public/assets/characters/quaternius/`; loader mencoba `character.glb`. |
 | [Mixamo](https://www.mixamo.com/) | Login/unduh manual | Akun Adobe dan ketentuan Adobe | `web/public/assets/animations/mixamo/`; ekspor/retarget ke GLB atau VRMA. |
 | [VRoid Hub](https://hub.vroid.com/en) | Menunggu unduh dan cek izin | Lisensi/izin per kreator | `web/public/assets/characters/vrm/avatar.vrm`; simpan nama kreator, URL, dan izin di metadata kredit. |
@@ -26,3 +26,11 @@ Semua file pihak ketiga yang dipakai harus mempertahankan lisensi asal. `web/pub
 Folder kategori yang disiapkan: `env/medieval`, `env/forest`, `env/buildings`, `characters/kaykit`, `characters/quaternius`, `characters/vrm`, `animations/vrma`, `animations/mixamo`, `hdri`, `pbr`, dan `sketchfab`.
 
 Gunakan `npm run verify:assets` untuk validasi format, ukuran, JSON glTF, dan referensi BIN/tekstur. Sampel otomatis menggunakan raw file dari mirror KayKit resmi, bukan gambar/model palsu. Aset eksternal dapat gagal dimuat tanpa merusak fallback prosedural.
+
+## Langkah unduh manual dan lisensi
+
+- KayKit Forest, Kenney Building Kit, dan Quaternius: unduh dari tombol resmi, ekstrak, pilih GLB/GLTF, lalu taruh di folder manifest. Skrip tidak melewati login atau paywall.
+- Mixamo: masuk sendiri melalui Adobe, unduh klip idle/walk/run/jump/attack/interact sesuai ketentuan akun, retarget FBX di Blender, lalu ekspor GLB/VRMA.
+- VRoid Hub: gunakan avatar hanya jika kreator mengizinkan pemakaian game; catat kreator, URL, syarat, dan atribusi.
+- Sketchfab: unduh hanya model yang lisensinya mengizinkan pemakaian; catat judul, kreator, URL, lisensi, atribusi, dan jangan masukkan token API ke klien.
+- Poly Haven: sampel `autumn_field` CC0 memakai User-Agent `LokaAksara/0.1.0`; materi distribusi harus mencantumkan kredit “Powered by Poly Haven”.

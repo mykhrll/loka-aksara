@@ -15,6 +15,17 @@ try {
   }
   $licenseUrl = 'https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0/main/LICENSE.txt'
   Invoke-WebRequest -Uri $licenseUrl -OutFile (Join-Path $modelDir 'LICENSE.txt') -MaximumRedirection 3
+  $characterDir = Join-Path $root 'characters\kaykit'
+  New-Item -ItemType Directory -Force -Path $characterDir | Out-Null
+  $characterUrl = 'https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/addons/kaykit_character_pack_adventures/Characters/gltf/Mage.glb'
+  $characterPath = Join-Path $characterDir 'Mage.glb'
+  if ($Force -or -not (Test-Path -LiteralPath $characterPath)) {
+    Invoke-WebRequest -Uri $characterUrl -OutFile $characterPath -MaximumRedirection 3
+    $stream = [IO.File]::OpenRead($characterPath); try { $header = New-Object byte[] 4; [void]$stream.Read($header, 0, 4) } finally { $stream.Dispose() }
+    if ((Get-Item -LiteralPath $characterPath).Length -lt 100000 -or [Text.Encoding]::ASCII.GetString($header) -ne 'glTF') { Remove-Item -LiteralPath $characterPath -ErrorAction SilentlyContinue; throw 'Model KayKit Adventurers tidak valid.' }
+  }
+  Invoke-WebRequest -Uri 'https://raw.githubusercontent.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0/main/LICENSE.txt' -OutFile (Join-Path $characterDir 'LICENSE.txt') -MaximumRedirection 3
+  Write-Host 'Karakter KayKit Adventurers CC0 berhasil diunduh dari mirror resmi.'
   Write-Host 'Sampel CC0 KayKit berhasil diunduh dari mirror resmi.'
   $hdriDir = Join-Path $root 'hdri'
   New-Item -ItemType Directory -Force -Path $hdriDir | Out-Null
