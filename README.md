@@ -62,7 +62,7 @@ npm run build:wasm
 npm run dev
 ```
 
-Vite menampilkan alamat lokal. Build produksi: `npm run build`. Pemeriksaan Rust: `cargo test -p loka-aksara-core`. Hasil WASM berada di `web/src/wasm/` dan dibangun ulang otomatis hanya saat menjalankan `build:wasm`.
+Vite menampilkan alamat lokal. Untuk perangkat lain di jaringan, HTTP pada alamat `192.168.x.x` akan ditandai browser sebagai “Not secure” karena koneksi tidak dienkripsi; gunakan `localhost` untuk pengembangan lokal atau siapkan HTTPS pada proxy/dev server untuk akses LAN. Build produksi: `npm run build`. Pemeriksaan Rust: `cargo test -p loka-aksara-core`. Hasil WASM berada di `web/src/wasm/` dan dibangun ulang otomatis hanya saat menjalankan `build:wasm`.
 
 ## Kontrol
 
