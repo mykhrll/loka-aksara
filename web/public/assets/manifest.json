@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "assets": [
+    { "id": "kaykit-house", "kind": "gltf", "path": "env/medieval/building_home_A_blue.gltf", "source": "https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0", "license": "CC0-1.0", "status": "auto-sample" },
+    { "id": "kaykit-forest", "kind": "gltf", "path": "env/forest/", "source": "https://kaylousberg.itch.io/kaykit-forest", "license": "CC0", "status": "manual-download" },
+    { "id": "kenney-buildings", "kind": "gltf", "path": "env/buildings/", "source": "https://kenney-assets.itch.io/building-kit", "license": "CC0-1.0", "status": "manual-download" },
+    { "id": "kaykit-adventurers", "kind": "gltf", "path": "characters/kaykit/", "source": "https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0", "license": "CC0-1.0", "status": "manual-download" },
+    { "id": "quaternius-characters", "kind": "gltf", "path": "characters/quaternius/", "source": "https://quaternius.com/packs/universalbasecharacters.html", "license": "CC0", "status": "manual-download" },
+    { "id": "mixamo", "kind": "animation", "path": "animations/mixamo/", "source": "https://www.mixamo.com/", "license": "Adobe account and per-asset terms", "status": "login-required" },
+    { "id": "vroid", "kind": "vrm", "path": "characters/vrm/", "source": "https://hub.vroid.com/en", "license": "Per-creator terms; verify before use", "status": "manual-license-check" },
+    { "id": "polyhaven", "kind": "hdri", "path": "hdri/environment.hdr", "source": "https://polyhaven.com/id", "api": "https://api.polyhaven.com", "license": "CC0; API requests require a descriptive User-Agent and a Powered by Poly Haven credit", "status": "auto-sample" },
+    { "id": "sketchfab", "kind": "gltf", "path": "sketchfab/", "source": "https://sketchfab.com/feed", "license": "Per-model license and attribution; API credentials may be required", "status": "manual-license-check" },
+    { "id": "spacetimedb", "kind": "service", "path": "", "source": "https://spacetimedb.com/home", "license": "Service terms", "status": "optional-service" }
+  ],
+  "animations": ["idle", "walk", "run", "jump", "attack", "interact"]
+}

@@ -1,0 +1,17 @@
+/target/
+/web/node_modules/
+/web/dist/
+/web/src/wasm/
+/raw-assets/
+**/raw-assets/
+*.zip
+*.blend
+*.env
+!.env.example
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.key
+secrets.*

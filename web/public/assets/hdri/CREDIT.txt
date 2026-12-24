@@ -1,0 +1,1 @@
+HDRI autumn_field (1K), Poly Haven, CC0. Sumber API: https://api.polyhaven.com/files/autumn_field. API dipakai dengan User-Agent LokaAksara.
