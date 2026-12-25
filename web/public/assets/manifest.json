@@ -55,7 +55,7 @@
       "path": "characters/vrm/",
       "source": "https://hub.vroid.com/en",
       "license": "Per-creator terms; verify before use",
-      "status": "manual-license-check"
+      "status": "optional-deferred"
     },
     {
       "id": "polyhaven",
@@ -72,7 +72,7 @@
       "path": "sketchfab/",
       "source": "https://sketchfab.com/feed",
       "license": "Per-model license and attribution; API credentials may be required",
-      "status": "manual-license-check"
+      "status": "optional-deferred"
     },
     {
       "id": "spacetimedb",
