@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/mykhrll/loka-aksara/compare/v0.2.0...v0.3.0) (2026-12-25)
+
+
+### Features
+
+* pasang subset aset lingkungan dan tokoh lokal ([f2d9325](https://github.com/mykhrll/loka-aksara/commit/f2d932558522fd636bd0b1729137167b25672706))
+
 ## [0.2.0](https://github.com/mykhrll/loka-aksara/compare/v0.1.0...v0.2.0) (2026-12-24)
 
 
