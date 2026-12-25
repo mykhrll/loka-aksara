@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.0](https://github.com/mykhrll/loka-aksara/compare/v0.3.0...v0.4.0) (2026-12-25)
+
+
+### Features
+
+* integrasikan animasi NPC dari aset lokal ([12c05a1](https://github.com/mykhrll/loka-aksara/commit/12c05a1d01e0a706f87d0d9756f8910951c10c20))
+
 ## [0.3.0](https://github.com/mykhrll/loka-aksara/compare/v0.2.0...v0.3.0) (2026-12-25)
 
 
