@@ -12,10 +12,10 @@
     {
       "id": "kaykit-forest",
       "kind": "gltf",
-      "path": "env/forest/",
+      "path": "env/forest/Tree_1_A_Color1.gltf",
       "source": "https://kaylousberg.itch.io/kaykit-forest",
       "license": "CC0",
-      "status": "manual-download"
+      "status": "installed-selected"
     },
     {
       "id": "kenney-buildings",
@@ -23,7 +23,7 @@
       "path": "env/buildings/",
       "source": "https://kenney-assets.itch.io/building-kit",
       "license": "CC0-1.0",
-      "status": "manual-download"
+      "status": "installed-selected"
     },
     {
       "id": "kaykit-adventurers",
@@ -36,10 +36,10 @@
     {
       "id": "quaternius-characters",
       "kind": "gltf",
-      "path": "characters/quaternius/",
+      "path": "characters/quaternius/Superhero_Male_FullBody.gltf",
       "source": "https://quaternius.com/packs/universalbasecharacters.html",
       "license": "CC0",
-      "status": "manual-download"
+      "status": "installed-selected"
     },
     {
       "id": "mixamo",

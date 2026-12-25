@@ -5,10 +5,10 @@ Semua file pihak ketiga yang dipakai harus mempertahankan lisensi asal. `web/pub
 | Sumber | Status sekarang | Lisensi/akses | Path dan tindakan |
 |---|---|---|---|
 | [KayKit Medieval Hexagon](https://kaylousberg.itch.io/kaykit-medieval-hexagon) · [mirror GitHub](https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0) | **Terpasang otomatis**: sampel rumah GLTF, BIN, PNG, dan LICENSE diunduh dan dipakai di dunia | CC0 1.0 menurut README/lisensi mirror resmi | `web/public/assets/env/medieval/`; ulangi `npm run fetch:assets`. |
-| [KayKit Forest](https://kaylousberg.itch.io/kaykit-forest) | Menunggu unduh manual | CC0; paket free tier dari itch.io | Letakkan GLB/GLTF di `web/public/assets/env/forest/`. |
-| [Kenney Building Kit](https://kenney-assets.itch.io/building-kit) | Menunggu unduh manual | CC0 1.0 Universal | `web/public/assets/env/buildings/`. Loader mencoba `model.glb` atau `model.gltf`. |
+| [KayKit Forest](https://kaylousberg.itch.io/kaykit-forest) | **Terpasang terpilih**: 5 model GLTF untuk pohon, semak, batu, dan rumput | CC0; `License.txt` disalin bersama subset | `web/public/assets/env/forest/`; model dimuat dan ditanam sebagai variasi lingkungan. |
+| [Kenney Building Kit](https://kenney-assets.itch.io/building-kit) | **Terpasang terpilih**: 79 GLB modular (0,83 MB) untuk bangunan | CC0 1.0 Universal; `License.txt` disertakan | `web/public/assets/env/buildings/`; loader merakit lantai, dinding, pintu, jendela, dan atap. |
 | [KayKit Adventurers](https://kaylousberg.itch.io/kaykit-adventurers) · [mirror GitHub](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0) | **Terpasang otomatis**: Mage.glb dimuat sebagai karakter utama | CC0 1.0 menurut mirror resmi | `web/public/assets/characters/kaykit/Mage.glb`; loader memilih klip bila tersedia. |
-| [Quaternius Universal Base Characters](https://quaternius.com/packs/universalbasecharacters.html) | Menunggu unduh manual | CC0 | `web/public/assets/characters/quaternius/`; loader mencoba `character.glb`. |
+| [Quaternius Universal Base Characters](https://quaternius.com/packs/universalbasecharacters.html) | **Terpasang terpilih**: satu model laki-laki rigged dengan satu klip animasi | CC0 1.0; `License_Standard.txt` disertakan | `web/public/assets/characters/quaternius/Superhero_Male_FullBody.gltf` beserta BIN/tekstur yang dirujuk. |
 | [Mixamo](https://www.mixamo.com/) | Login/unduh manual | Akun Adobe dan ketentuan Adobe | `web/public/assets/animations/mixamo/`; ekspor/retarget ke GLB atau VRMA. |
 | [VRoid Hub](https://hub.vroid.com/en) | Menunggu unduh dan cek izin | Lisensi/izin per kreator | `web/public/assets/characters/vrm/avatar.vrm`; simpan nama kreator, URL, dan izin di metadata kredit. |
 | [Poly Haven](https://polyhaven.com/id) · [API publik](https://api.polyhaven.com) | **Terpasang otomatis**: HDRI `autumn_field` 1K diunduh dari endpoint resmi dan dipakai sebagai environment | CC0; request API memakai User-Agent proyek dan game mencantumkan kredit API | `web/public/assets/hdri/environment.hdr`, beserta `CREDIT.txt`. |
@@ -25,12 +25,27 @@ Semua file pihak ketiga yang dipakai harus mempertahankan lisensi asal. `web/pub
 
 Folder kategori yang disiapkan: `env/medieval`, `env/forest`, `env/buildings`, `characters/kaykit`, `characters/quaternius`, `characters/vrm`, `animations/vrma`, `animations/mixamo`, `hdri`, `pbr`, dan `sketchfab`.
 
-Gunakan `npm run verify:assets` untuk validasi format, ukuran, JSON glTF, dan referensi BIN/tekstur. Sampel otomatis menggunakan raw file dari mirror KayKit resmi, bukan gambar/model palsu. Aset eksternal dapat gagal dimuat tanpa merusak fallback prosedural.
+Gunakan `npm run verify:assets` untuk validasi format, ukuran, JSON glTF/GLB, dan referensi BIN/tekstur. Aset di manifest berasal dari mirror resmi KayKit dan subset folder Downloads pengguna. Aset eksternal dapat gagal dimuat tanpa merusak fallback prosedural.
 
 ## Langkah unduh manual dan lisensi
 
-- KayKit Forest, Kenney Building Kit, dan Quaternius: unduh dari tombol resmi, ekstrak, pilih GLB/GLTF, lalu taruh di folder manifest. Skrip tidak melewati login atau paywall.
+KayKit Forest, Kenney, dan Quaternius kini memiliki subset lokal yang sudah dipasang. Tambahkan file lain hanya bila diperlukan, tetap sertakan lisensi paket, dan sesuaikan path manifest bila memilih model berbeda.
 - Mixamo: masuk sendiri melalui Adobe, unduh klip idle/walk/run/jump/attack/interact sesuai ketentuan akun, retarget FBX di Blender, lalu ekspor GLB/VRMA.
 - VRoid Hub: gunakan avatar hanya jika kreator mengizinkan pemakaian game; catat kreator, URL, syarat, dan atribusi.
 - Sketchfab: unduh hanya model yang lisensinya mengizinkan pemakaian; catat judul, kreator, URL, lisensi, atribusi, dan jangan masukkan token API ke klien.
 - Poly Haven: sampel `autumn_field` CC0 memakai User-Agent `LokaAksara/0.1.0`; materi distribusi harus mencantumkan kredit “Powered by Poly Haven”.
+
+
+## Audit unduhan lokal
+
+- KayKit Forest: paket memuat FBX, OBJ, glTF, tekstur, dan `License.txt`. Yang dipakai hanya lima pasangan GLTF/BIN (Tree_1_A, Tree_3_A, Bush_1_A, Rock_1_A, Grass_1_A), tekstur bersama, dan lisensi. Format FBX/OBJ duplikat tidak disalin.
+- Kenney Building Kit: seluruh 79 GLB (total sekitar 0,83 MB) dan `License.txt` dipasang; FBX/OBJ/MTL duplikat tidak dibutuhkan. Loader merakit enam komponen sebagai bangunan kecil.
+- Quaternius Standard: satu model `Superhero_Male_FullBody.gltf`, BIN, tujuh tekstur, dan lisensi dipasang. Dua URI tekstur normal yang tidak cocok dengan nama file paket dipenuhi dari tekstur normal pasangannya tanpa mengubah sumber asli.
+- `D:\Downloads\character.fbx` adalah FBX biner versi 6100; Three.js FBXLoader menolaknya sebagai versi yang tidak didukung. Tidak ada lisensi di foldernya dan Blender/Godot/Assimp tidak ditemukan di PATH, jadi file ini tidak dipasang. `Pro Sword and Shield Pack` berisi FBX aksi (contoh idle/attack/walk masing-masing mengandung satu klip Mixamo), tetapi foldernya tidak menyertakan lisensi atau tekstur/karakter rig yang bisa diverifikasi; jangan distribusikan sampai lisensi sumber dipastikan. Konversi yang disarankan bila izin tersedia: buka model/animasi di Blender, retarget pada rig yang sama, ekspor glTF 2.0/GLB, lalu uji skin, material, dan klip.
+- `D:\Downloads\building_home_A_blue.bin` berukuran 55.348 byte dan SHA-256-nya sama persis dengan BIN pendamping rumah KayKit yang sudah terpasang; tidak perlu disalin ulang.
+- Sketchfab dan VRoid Hub tetap opsional dan belum dibutuhkan: model Mage KayKit menjadi pemain, Quaternius menjadi tokoh tambahan, dan fallback tetap tersedia. Tunda sampai ada model dengan izin yang jelas.
+## Rekomendasi pack tambahan KayKit
+
+- **KayKit Adventurers: lewati unduhan penuh.** Mage.glb sudah menjadi pemain dan Quaternius menyediakan tokoh tambahan. Bila nanti butuh satu variasi NPC saja, ambil `Knight.glb` dari mirror CC0 dan lisensinya, bukan seluruh pack.
+- **KayKit Medieval Hexagon: lewati unduhan penuh.** Rumah `building_home_A_blue.gltf` dan dependensinya sudah terpasang; Kenney Building Kit menambah komponen modular. Unduh prop/tile tertentu saja bila level nanti benar-benar membutuhkan variasi tematik.
+- **Sketchfab dan VRoid Hub: boleh ditunda.** Keduanya tidak dibutuhkan untuk karakter atau lingkungan saat ini; tetap gunakan fallback dan aset CC0 lokal sampai izin per model jelas.

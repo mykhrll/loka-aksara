@@ -2,7 +2,7 @@
 
 ![Versi](https://img.shields.io/badge/versi-0.1.0-1cb5b8) ![Lisensi](https://img.shields.io/badge/lisensi-MIT-blue) ![Rust](https://img.shields.io/badge/Rust-WASM-orange) ![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue) ![Vite](https://img.shields.io/badge/Vite-7-purple)
 
-**Loka Aksara** adalah petualangan RPG 3D edukasi tentang aksara, sejarah, budaya, logika, dan numerasi Nusantara. Dunia prosedural siap dimainkan tanpa mengedit level. Sampel rumah KayKit CC0, Mage KayKit Adventurers CC0, dan HDRI Poly Haven CC0 diunduh resmi dan dipasang otomatis; lebih banyak aset gratis bisa ditambahkan dengan menaruh berkas di folder yang disediakan.
+**Loka Aksara** adalah petualangan RPG 3D edukasi tentang aksara, sejarah, budaya, logika, dan numerasi Nusantara. Dunia prosedural siap dimainkan tanpa mengedit level. Sampel rumah KayKit CC0, Mage KayKit Adventurers CC0, pilihan KayKit Forest/Kenney/Quaternius dari paket lokal, dan HDRI Poly Haven CC0 sudah dipasang; lebih banyak aset gratis bisa ditambahkan dengan menaruh berkas di folder yang disediakan.
 
 ## Fitur
 
@@ -32,10 +32,10 @@ Core Rust tidak bergantung pada DOM atau renderer. `spacetimedb/` sengaja tidak 
 | Sumber | Lisensi/akses | Cara memakai dan status lokal |
 |---|---|---|
 | [KayKit Medieval Hexagon](https://kaylousberg.itch.io/kaykit-medieval-hexagon) · [mirror GitHub](https://github.com/KayKit-Game-Assets/KayKit-Medieval-Hexagon-Pack-1.0) | CC0 | Sampel rumah GLTF + tekstur diunduh otomatis ke `web/public/assets/env/medieval/`; paket penuh bisa diambil dari itch.io. |
-| [KayKit Forest](https://kaylousberg.itch.io/kaykit-forest) | CC0, free tier | Unduh paket dari itch.io; taruh GLTF/GLB di `web/public/assets/env/forest/`. |
-| [Kenney Building Kit](https://kenney-assets.itch.io/building-kit) | CC0 1.0 Universal | Unduh paket gratis dan taruh model di `web/public/assets/env/buildings/`. |
+| [KayKit Forest](https://kaylousberg.itch.io/kaykit-forest) | CC0 free tier | Lima model GLTF terpilih dari folder unduhan lokal dipasang di `web/public/assets/env/forest/` dan digunakan sebagai pohon, semak, batu, serta rumput. |
+| [Kenney Building Kit](https://kenney-assets.itch.io/building-kit) | CC0 1.0 Universal | 79 GLB terpilih dipasang di `web/public/assets/env/buildings/`; loader merakit bangunan kecil modular. |
 | [KayKit Adventurers](https://kaylousberg.itch.io/kaykit-adventurers) · [mirror GitHub](https://github.com/KayKit-Game-Assets/KayKit-Character-Pack-Adventures-1.0) | CC0 | Mage.glb dari mirror resmi sudah dipasang dan digunakan sebagai karakter pemain. |
-| [Quaternius Universal Base Characters](https://quaternius.com/packs/universalbasecharacters.html) | CC0 | Unduh GLTF/FBX dan taruh karakter di `web/public/assets/characters/quaternius/`. |
+| [Quaternius Universal Base Characters](https://quaternius.com/packs/universalbasecharacters.html) | CC0 1.0 | Satu karakter GLTF rigged beserta satu klip animasi dipasang di `web/public/assets/characters/quaternius/`. |
 | [Mixamo](https://www.mixamo.com/) | Login Adobe; patuhi ketentuan aset | FBX perlu dikonversi/retarget sendiri; taruh hasil di `web/public/assets/animations/mixamo/`. |
 | [VRoid Hub](https://hub.vroid.com/en) | Per kreator | Periksa izin penggunaan dan atribusi untuk setiap model sebelum menaruhnya di `web/public/assets/characters/vrm/`. |
 | [Poly Haven](https://polyhaven.com/id) · [API](https://api.polyhaven.com) | CC0 | HDRI 1K `autumn_field` otomatis di `web/public/assets/hdri/`; request memakai User-Agent proyek serta tampilan dan materi rilis mencantumkan “Powered by Poly Haven”. |
