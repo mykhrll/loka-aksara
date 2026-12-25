@@ -50,6 +50,14 @@
       "status": "login-required"
     },
     {
+      "id": "pro-sword-shield-user-files",
+      "kind": "animation",
+      "path": "animations/mixamo/pro-sword/",
+      "source": "Berkas yang disediakan pengguna dari folder Pro Sword and Shield Pack",
+      "license": "Tidak ada berkas lisensi pada folder sumber; penggunaan lokal diizinkan pengguna, jangan klaim CC0",
+      "status": "user-provided-authorized"
+    },
+    {
       "id": "vroid",
       "kind": "vrm",
       "path": "characters/vrm/",

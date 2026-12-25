@@ -4,7 +4,7 @@ import { fileURLToPath } from 'node:url';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../web/public/assets');
 const manifest = JSON.parse(await readFile(path.join(root, 'manifest.json'), 'utf8'));
-const allowed = new Set(['.glb', '.gltf', '.bin', '.vrm', '.vrma', '.png', '.jpg', '.jpeg', '.webp', '.hdr', '.exr', '.json', '.txt', '.gitkeep']);
+const allowed = new Set(['.glb', '.gltf', '.bin', '.fbx', '.vrm', '.vrma', '.png', '.jpg', '.jpeg', '.webp', '.hdr', '.exr', '.json', '.txt', '.gitkeep']);
 const errors = [];async function checkReferences(file, model, kind) {
   for (const uri of [...(model.buffers ?? []), ...(model.images ?? [])].map((item) => item.uri).filter(Boolean)) {
     if (/^(https?:|data:)/i.test(uri)) continue;
@@ -39,6 +39,10 @@ async function walk(dir) {
       if (ext === '.png') {
         const header = await readFile(file).then((b) => b.subarray(0, 8).toString('hex')).catch(() => '');
         if (header !== '89504e470d0a1a0a') errors.push(`Header PNG tidak valid: ${file}`);
+      }
+      if (ext === '.fbx') {
+        const header = await readFile(file, { encoding: null }).then((b) => b.subarray(0, 23).toString('ascii')).catch(() => '');
+        if (!header.startsWith('Kaydara FBX Binary')) errors.push(`Header FBX biner tidak valid: ${file}`);
       }
       if (ext === '.hdr') {
         const header = await readFile(file, { encoding: null }).then((b) => b.subarray(0, 10).toString('ascii')).catch(() => '');
